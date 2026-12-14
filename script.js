@@ -4,6 +4,7 @@ const activities = [
   // add up to 12-16
 ];
 const wheel = document.querySelector('#wheel');
+const pivot = document.querySelector('#wheelPivot');
 const result = document.querySelector('#result');
 let angle = 0, spinning = false;
 
@@ -20,7 +21,7 @@ wheel.addEventListener('click', () => {
     const p = Math.min((t - t0) / dur, 1);
     const eased = 1 - Math.pow(1 - p, 3);
     angle = start + (target - start) * eased;
-    wheel.setAttribute('rotation', {x: 90, y: angle, z: 0});
+    pivot.setAttribute('rotation', {x: 0, y: 0, z: angle});
     if (p < 1) requestAnimationFrame(step);
     else {
       spinning = false;
