@@ -7,14 +7,14 @@ const activities = [
   ["Geurwandeling", "Korte uitleg..."],
   ["Kabouterbos", "Korte uitleg..."],
   ["Bellenblaaswandeling", "Korte uitleg..."],
-  ["Groen ★ (naam invullen)", "Korte uitleg..."],
+  ["Groen ★ (te invullen)", "Heb jij een leuke buitenactiviteit idee?", "Laat ons even weten!"],
   ["Sensorische speelpad", "Korte uitleg..."],
   ["Kruidentuin Snuiftocht", "Korte uitleg..."],
   ["Parachute Spel", "Korte uitleg..."],
-  ["Geel ● (naam invullen)", "Korte uitleg..."],
-  ["Blauw ▲ (naam invullen)", "Korte uitleg..."],
-  ["Oranje ■ (naam invullen)", "Korte uitleg..."],
-  ["Roze ◆ (naam invullen)", "Korte uitleg..."],
+  ["Geel ● (te invullen)", "Heb jij een leuke buitenactiviteit idee?", "Laat ons even weten!"],
+  ["Blauw ▲ (te invullen)", "Heb jij een leuke buitenactiviteit idee?", "Laat ons even weten!"],
+  ["Oranje ■ (te invullen)", "Heb jij een leuke buitenactiviteit idee?", "Laat ons even weten!"],
+  ["Roze ◆ (te invullen)", "Heb jij een leuke buitenactiviteit idee?", "Laat ons even weten!"],
   ["Dieren Luisterbezoek", "Korte uitleg..."]
 ];
 
