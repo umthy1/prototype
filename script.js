@@ -19,6 +19,7 @@ const activities = [
 ];
 
 const SEGMENTS = activities.length;
+const POINTER_OFFSET = 90;
 const wheel = document.querySelector('#wheel');
 const pivot = document.querySelector('#wheelPivot');
 const result = document.querySelector('#result');
@@ -31,7 +32,7 @@ wheel.addEventListener('click', () => {
   const seg = 360 / SEGMENTS;
   const pick = Math.floor(Math.random() * SEGMENTS);
   const jitter = (Math.random() - 0.5) * seg * 0.7;
-  const desired = (pick + 0.5) * seg + jitter;
+  const desired = (pick + 0.5) * seg + jitter + POINTER_OFFSET;
 
   const current = ((angle % 360) + 360) % 360;
   const delta = ((desired - current) % 360 + 360) % 360;
