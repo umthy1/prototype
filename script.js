@@ -1,8 +1,24 @@
 const activities = [
-  ["Activity 1", "Short explanation..."],
-  ["Activity 2", "Short explanation..."],
-  // add up to 12-16
+  ["Trampoline Spel", "Korte uitleg..."],
+  ["Kleurenzoektocht", "Korte uitleg..."],
+  ["Rolstoelschommel", "Korte uitleg..."],
+  ["Spiegel in de natuur", "Korte uitleg..."],
+  ["Bimmen in de buitenlucht", "Korte uitleg..."],
+  ["Geurwandeling", "Korte uitleg..."],
+  ["Kabouterbos", "Korte uitleg..."],
+  ["Bellenblaaswandeling", "Korte uitleg..."],
+  ["Groen ★ (naam invullen)", "Korte uitleg..."],
+  ["Sensorische speelpad", "Korte uitleg..."],
+  ["Kruidentuin Snuiftocht", "Korte uitleg..."],
+  ["Parachute Spel", "Korte uitleg..."],
+  ["Geel ● (naam invullen)", "Korte uitleg..."],
+  ["Blauw ▲ (naam invullen)", "Korte uitleg..."],
+  ["Oranje ■ (naam invullen)", "Korte uitleg..."],
+  ["Roze ◆ (naam invullen)", "Korte uitleg..."],
+  ["Dieren Luisterbezoek", "Korte uitleg..."]
 ];
+
+const SEGMENTS = activities.length;
 const wheel = document.querySelector('#wheel');
 const pivot = document.querySelector('#wheelPivot');
 const result = document.querySelector('#result');
@@ -11,12 +27,21 @@ let angle = 0, spinning = false;
 wheel.addEventListener('click', () => {
   if (spinning) return;
   spinning = true;
-  const n = activities.length;
-  const pick = Math.floor(Math.random() * n);
-  const seg = 360 / n;
-  const target = angle + 360 * 5 + (360 - pick * seg) - (angle % 360);
+
+  const seg = 360 / SEGMENTS;
+  const pick = Math.floor(Math.random() * SEGMENTS);
+  const jitter = (Math.random() - 0.5) * seg * 0.7;
+  const desired = (pick + 0.5) * seg + jitter;
+
+  const current = ((angle % 360) + 360) % 360;
+  const delta = ((desired - current) % 360 + 360) % 360;
+  const spins = 4 + Math.floor(Math.random() * 3);
+  const target = angle + spins * 360 + delta;
+
   result.setAttribute('value', 'Spinning...');
-  const start = angle, t0 = performance.now(), dur = 5000;
+  const start = angle, t0 = performance.now();
+  const dur = 4000 + Math.random() * 2500;
+
   (function step(t) {
     const p = Math.min((t - t0) / dur, 1);
     const eased = 1 - Math.pow(1 - p, 3);
