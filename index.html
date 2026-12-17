@@ -10,14 +10,16 @@
     <a-sky src="location.jpg"></a-sky>
 
     <a-entity id="wheelRig" rotation="0 -50 0">
-      <a-image id="wheelBackground" src="wheel.background.png"
-               position="0 1.86 -3.05" width="2.4" height="2.4"></a-image>
+      <a-entity id="wheelFace" position="0 1.86 -3" rotation="0 8 0">
+        <a-image id="wheelBackground" src="wheel.background.png"
+                 position="0 0 -0.05" width="2.4" height="2.4"></a-image>
 
-      <a-entity id="wheelPivot" position="0 1.86 -3">
-        <a-cylinder id="wheel" rotation="90 0 0"
-                    radius="1.2" height="0.05"
-                    material="src: wheel.png; transparent: true; alphaTest: 0.01"
-                    class="clickable"></a-cylinder>
+        <a-entity id="wheelPivot" position="0 0 0">
+          <a-cylinder id="wheel" rotation="90 0 0"
+                      radius="1.2" height="0.05"
+                      material="src: wheel.png; transparent: true; alphaTest: 0.01"
+                      class="clickable"></a-cylinder>
+        </a-entity>
       </a-entity>
 
       <a-text id="result" value="Spin the wheel!" align="center"
