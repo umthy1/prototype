@@ -15,7 +15,9 @@
 
       <a-entity id="wheelPivot" position="0 1.6 -3">
         <a-cylinder id="wheel" rotation="90 0 0"
-                    radius="1" height="0.05" src="wheel.png" class="clickable"></a-cylinder>
+                    radius="1" height="0.05"
+                    material="src: wheel.png; transparent: true; alphaTest: 0.01"
+                    class="clickable"></a-cylinder>
       </a-entity>
 
       <a-text id="result" value="Spin the wheel!" align="center"
