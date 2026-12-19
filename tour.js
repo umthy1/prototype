@@ -385,8 +385,9 @@
       });
     }
 
-    function buildHotspots() {
-      hotspots.replaceChildren();
+   function buildHotspots() {
+  hotspots.dataset.scene = current;
+  hotspots.replaceChildren();
 
       const destinations = neighbours[current] || [];
 
@@ -394,7 +395,8 @@
         const yaw = getYaw(to, index, destinations.length);
 
         const holder = document.createElement('a-entity');
-        holder.setAttribute('rotation', `0 ${yaw} 0`);
+holder.dataset.destination = to;
+holder.setAttribute('rotation', `0 ${yaw} 0`);
 
         const arrow = document.createElement('a-triangle');
         arrow.setAttribute('position', '0 0.08 -2.6');
@@ -434,9 +436,12 @@
         label.setAttribute('color', '#ffffff');
 
         const activate = event => {
-          event.stopPropagation();
-          goTo(to);
-        };
+  event.stopPropagation();
+
+  if (window.tourArrowEditing) return;
+
+  goTo(to);
+};
 
         arrow.addEventListener('click', activate);
         labelPanel.addEventListener('click', activate);
