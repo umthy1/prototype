@@ -1,0 +1,1 @@
+window.TOUR_ARROW_POSITIONS = {};
