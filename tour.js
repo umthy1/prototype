@@ -7,7 +7,7 @@
   const SCENES = {
     home: {
       files: ['location.jpg'],
-      name: 'Home'
+      name: 'Start'
     },
     shed: {
       files: ['exit by shed.jpg', 'exit-by-shed.jpg'],
@@ -69,10 +69,6 @@
       files: ['krekelswing.jpg'],
       name: 'Schommels Krekel'
     },
-    hill: {
-      files: ['belevinghill.jpg'],
-      name: 'Belevingstuin heuvel'
-    },
     bsand: {
       files: ['belevingsand.jpg'],
       name: 'Belevingstuin zand'
@@ -91,48 +87,62 @@
     }
   };
 
-  // Each pair creates navigation in BOTH directions.
-  const LINKS = [
-    ['home', 'shed'],
-    ['shed', 'sandpit'],
-    ['sandpit', 'hommels'],
-    ['sandpit', 'bikepath'],
+// Each pair creates navigation in BOTH directions.
+const LINKS = [
+  // Start and the main playground entrance.
+  ['home', 'shed'],
+  ['shed', 'sandpit'],
 
-    ['bikepath', 'slide'],
-    ['bikepath', 'trampolines'],
-    ['bikepath', 'turny'],
-    ['bikepath', 'xylophone'],
-    ['bikepath', 'drums'],
+  // Playground sandpit connections.
+  ['sandpit', 'hommels'],
+  ['sandpit', 'bikepath'],
+  ['sandpit', 'drums'],
+  ['sandpit', 'xylophone'],
 
-    ['turny', 'bijtjes'],
-    ['bijtjes', 'vlinder'],
-    ['vlinder', 'bigswing'],
-    ['vlinder', 'krekel'],
-    ['krekel', 'wheelchair'],
-    ['krekel', 'swingskrekel'],
+  // Central bike path connections.
+  ['bikepath', 'slide'],
+  ['bikepath', 'trampolines'],
+  ['bikepath', 'turny'],
+  ['bikepath', 'xylophone'],
+  ['bikepath', 'drums'],
 
-    ['home', 'hill'],
-    ['hill', 'bsand'],
-    ['hill', 'tunnel'],
-    ['hill', 'kever'],
-    ['bsand', 'tunnel'],
-    ['bsand', 'kever'],
-    ['tunnel', 'kever'],
+  // Additional direct playground connections.
+  ['slide', 'trampolines'],
+  ['turny', 'trampolines'],
 
-    ['home', 'vuurvliegjes']
-  ];
+  // Route towards Bijtjes, Vlinder and Krekel.
+  ['turny', 'bijtjes'],
+  ['bijtjes', 'vlinder'],
+  ['vlinder', 'bigswing'],
+  ['vlinder', 'krekel'],
 
-  const HOME_OFFSETS = {
-    shed: 90,
-    hill: 120,
-    vuurvliegjes: 45
-  };
+  // Krekel and wheelchair swing connections.
+  ['krekel', 'wheelchair'],
+  ['krekel', 'swingskrekel'],
+  ['wheelchair', 'swingskrekel'],
+  ['wheelchair', 'vlinder'],
 
-  const HOME_LABELS = {
-    shed: 'Grote speeltuin',
-    hill: 'Belevingstuin en groep Kever',
-    vuurvliegjes: 'Buiten groep Vuurvliegjes'
-  };
+  // Belevingstuin: enter directly at the sandpit.
+  ['home', 'bsand'],
+  ['bsand', 'tunnel'],
+  ['bsand', 'kever'],
+  ['tunnel', 'kever'],
+
+  // Vuurvliegjes.
+  ['home', 'vuurvliegjes']
+];
+  
+const HOME_OFFSETS = {
+  shed: 90,
+  bsand: 120,
+  vuurvliegjes: 45
+};
+
+const HOME_LABELS = {
+  shed: 'Grote speeltuin',
+  bsand: 'Belevingstuin en groep Kever',
+  vuurvliegjes: 'Buiten groep Vuurvliegjes'
+};
 
   // Add calibrated directions here.
   // Each direction is independent of its return direction.
@@ -199,8 +209,8 @@
 
     const homeButton = document.createElement('button');
     homeButton.type = 'button';
-    homeButton.textContent = '⌂ Home';
-    homeButton.setAttribute('aria-label', 'Return to the wheel');
+    homeButton.textContent = '⌂ Start';
+    homeButton.setAttribute('aria-label', 'Terug naar Start');
 
     homeButton.style.cssText = `
       position: fixed;
@@ -281,7 +291,7 @@
     vrHome.setAttribute('visible', false);
 
     const vrHomeText = document.createElement('a-text');
-    vrHomeText.setAttribute('value', 'HOME');
+    vrHomeText.setAttribute('value', 'START');
     vrHomeText.setAttribute('align', 'center');
     vrHomeText.setAttribute('color', '#17212b');
     vrHomeText.setAttribute('width', '1');
