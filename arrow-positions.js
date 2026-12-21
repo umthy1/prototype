@@ -35,6 +35,10 @@ window.TOUR_ARROW_POSITIONS = {
     "yaw": 32.316,
     "distance": 3.571
   },
+  "bsand>home": {
+    "yaw": 134.504,
+    "distance": 4.012
+  },
   "bsand>kever": {
     "yaw": 75.183,
     "distance": 5.388
@@ -44,8 +48,12 @@ window.TOUR_ARROW_POSITIONS = {
     "distance": 3.862
   },
   "drums>bikepath": {
-    "yaw": 25.816,
-    "distance": 3.252
+    "yaw": 5.463,
+    "distance": 2.72
+  },
+  "drums>sandpit": {
+    "yaw": 69.403,
+    "distance": 2.181
   },
   "hill>bsand": {
     "yaw": 129.688,
@@ -63,17 +71,21 @@ window.TOUR_ARROW_POSITIONS = {
     "yaw": -46.883,
     "distance": 2.383
   },
+  "home>bsand": {
+    "yaw": 98.167,
+    "distance": 3.813
+  },
   "home>hill": {
     "yaw": 86.53,
     "distance": 3.848
   },
   "home>shed": {
-    "yaw": 54.389,
-    "distance": 4.09
+    "yaw": 44.964,
+    "distance": 2.934
   },
   "home>vuurvliegjes": {
-    "yaw": -8.978,
-    "distance": 3.284
+    "yaw": -2.903,
+    "distance": 3.672
   },
   "hommels>sandpit": {
     "yaw": -123.338,
@@ -104,8 +116,12 @@ window.TOUR_ARROW_POSITIONS = {
     "distance": 3.135
   },
   "sandpit>bikepath": {
-    "yaw": -17.308,
-    "distance": 3.469
+    "yaw": -20.185,
+    "distance": 4.535
+  },
+  "sandpit>drums": {
+    "yaw": -128.178,
+    "distance": 5.084
   },
   "sandpit>hommels": {
     "yaw": -174.823,
@@ -114,6 +130,10 @@ window.TOUR_ARROW_POSITIONS = {
   "sandpit>shed": {
     "yaw": 132.811,
     "distance": 4.417
+  },
+  "sandpit>xylophone": {
+    "yaw": -63.375,
+    "distance": 5.062
   },
   "shed>home": {
     "yaw": 138.31,
@@ -127,41 +147,76 @@ window.TOUR_ARROW_POSITIONS = {
     "yaw": -112.169,
     "distance": 3.637
   },
+  "slide>trampolines": {
+    "yaw": 115.371,
+    "distance": 5.322
+  },
   "swingskrekel>krekel": {
-    "yaw": -20.426,
-    "distance": 2.542
+    "yaw": -44.181,
+    "distance": 4.274
+  },
+  "swingskrekel>wheelchair": {
+    "yaw": 0.779,
+    "distance": 3.605
   },
   "trampolines>bikepath": {
     "yaw": 135.935,
     "distance": 1.643
+  },
+  "trampolines>slide": {
+    "yaw": -153.39,
+    "distance": 3.288
+  },
+  "trampolines>turny": {
+    "yaw": 62.608,
+    "distance": 2.688
+  },
+  "tunnel>bsand": {
+    "yaw": 106.645,
+    "distance": 3.383
   },
   "tunnel>hill": {
     "yaw": 166.55,
     "distance": 2.657
   },
   "tunnel>kever": {
-    "yaw": 69.435,
-    "distance": 3.813
+    "yaw": 66.563,
+    "distance": 3.495
   },
   "turny>bijtjes": {
     "yaw": 11.931,
     "distance": 2.762
   },
   "turny>bikepath": {
-    "yaw": 112.294,
-    "distance": 3.477
+    "yaw": 116.557,
+    "distance": 2.27
+  },
+  "turny>trampolines": {
+    "yaw": -173.019,
+    "distance": 2.419
   },
   "vuurvliegjes>home": {
     "yaw": 57.198,
     "distance": 3.147
   },
   "wheelchair>krekel": {
-    "yaw": 109.405,
-    "distance": 2.776
+    "yaw": 151.331,
+    "distance": 4.168
+  },
+  "wheelchair>swingskrekel": {
+    "yaw": 66.606,
+    "distance": 4.569
+  },
+  "wheelchair>vlinder": {
+    "yaw": 104.464,
+    "distance": 5.686
   },
   "xylophone>bikepath": {
-    "yaw": 88.121,
-    "distance": 2.867
+    "yaw": 88.99,
+    "distance": 3.66
+  },
+  "xylophone>sandpit": {
+    "yaw": 139.538,
+    "distance": 3.973
   }
 };
-
