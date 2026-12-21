@@ -37,6 +37,25 @@
       ...saved
     };
 
+    // Reuse the old Belevingstuin entrance position.
+if (
+  !positions['home>bsand'] &&
+  positions['home>hill']
+) {
+  positions['home>bsand'] = {
+    ...positions['home>hill']
+  };
+}
+
+// Remove obsolete positions involving the deleted hill.
+Object.keys(positions).forEach(key => {
+  const [from, to] = key.split('>');
+
+  if (from === 'hill' || to === 'hill') {
+    delete positions[key];
+  }
+});
+
     let selected = null;
     let dragging = false;
     let activePointer = null;
