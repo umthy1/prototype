@@ -54,7 +54,7 @@
     name: 'Vlinder zandbak'
     },
     buitenvlinder: {
-    files: ['buiten-vlinder.jpg'],
+    files: ['buiten vlinder.jpg'],
     name: 'Buiten Vlinder'
     },
     bigswing: {
