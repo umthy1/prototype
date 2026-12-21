@@ -50,8 +50,12 @@
       name: 'Buiten Bijtjes'
     },
     vlinder: {
-      files: ['vlindersandpit.jpg'],
-      name: 'Buiten Vlinder'
+    files: ['vlindersandpit.jpg'],
+    name: 'Vlinder zandbak'
+    },
+    buitenvlinder: {
+    files: ['buiten-vlinder.jpg'],
+    name: 'Buiten Vlinder'
     },
     bigswing: {
       files: ['bigswing.jpg'],
@@ -99,6 +103,10 @@ const LINKS = [
   ['sandpit', 'drums'],
   ['sandpit', 'xylophone'],
 
+  // Additional Hommels connections.
+  ['hommels', 'drums'],
+  ['hommels', 'shed'],
+
   // Central bike path connections.
   ['bikepath', 'slide'],
   ['bikepath', 'trampolines'],
@@ -110,17 +118,20 @@ const LINKS = [
   ['slide', 'trampolines'],
   ['turny', 'trampolines'],
 
-  // Route towards Bijtjes, Vlinder and Krekel.
+  // Route towards Bijtjes and the NEW Buiten Vlinder scene.
   ['turny', 'bijtjes'],
-  ['bijtjes', 'vlinder'],
-  ['vlinder', 'bigswing'],
-  ['vlinder', 'krekel'],
+  ['bijtjes', 'buitenvlinder'],
+
+  // Buiten Vlinder connections.
+  ['buitenvlinder', 'krekel'],
+  ['buitenvlinder', 'bigswing'],
+  ['buitenvlinder', 'vlinder'],
+  ['buitenvlinder', 'wheelchair'],
 
   // Krekel and wheelchair swing connections.
   ['krekel', 'wheelchair'],
   ['krekel', 'swingskrekel'],
   ['wheelchair', 'swingskrekel'],
-  ['wheelchair', 'vlinder'],
 
   // Belevingstuin: enter directly at the sandpit.
   ['home', 'bsand'],
