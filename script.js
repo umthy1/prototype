@@ -51,7 +51,7 @@ wheel.addEventListener('click', () => {
     if (p < 1) requestAnimationFrame(step);
     else {
       spinning = false;
-      result.setAttribute('value', activities[pick][0] + '\n' + activities[pick][1]);
+      result.setAttribute('value', activities[pick].join('\n'));
     }
   })(t0);
 });
