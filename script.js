@@ -1,5 +1,4 @@
 const activities = [
-[
   ["Trampoline Spel",
    "Samen springen of wiebelen op de trampoline.",
    "Een kind kan ook liggen of zitten terwijl anderen zachtjes bewegen,",
@@ -85,7 +84,7 @@ const activities = [
    "hun geluiden. Kijk ook hoe ze bewegen en bied waar",
    "veilig is een aanraakmoment of voer aan."
   ]
-]
+];
 
 const SEGMENTS = activities.length;
 const POINTER_OFFSET = 90;
