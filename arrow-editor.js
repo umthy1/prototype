@@ -120,6 +120,8 @@ Object.keys(positions).forEach(key => {
     `;
 
     document.body.appendChild(panel);
+    // make below panel.stlye command into comment to toggle editor display
+    panel.style.display = 'none';
 
     const toggle = panel.querySelector('#arrowEditToggle');
     const body = panel.querySelector('#arrowEditBody');
