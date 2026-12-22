@@ -1,17 +1,6 @@
 (() => {
   'use strict';
 
-  // =====================================================
-  // ARROW EDITOR VISIBILITY SWITCH
-  // =====================================================
-  // false = Hide editor (normal testing mode)
-  // true  = Show editor (editing mode)
-  //
-  // Saved arrow positions work in BOTH modes.
-  // =====================================================
-
-  const SHOW_ARROW_EDITOR = false;
-
   const STORAGE_KEY =
     `tour-arrow-positions-v1:${location.pathname}`;
 
@@ -49,23 +38,23 @@
     };
 
     // Reuse the old Belevingstuin entrance position.
-    if (
-      !positions['home>bsand'] &&
-      positions['home>hill']
-    ) {
-      positions['home>bsand'] = {
-        ...positions['home>hill']
-      };
-    }
+if (
+  !positions['home>bsand'] &&
+  positions['home>hill']
+) {
+  positions['home>bsand'] = {
+    ...positions['home>hill']
+  };
+}
 
-    // Remove obsolete positions involving the deleted hill.
-    Object.keys(positions).forEach(key => {
-      const [from, to] = key.split('>');
+// Remove obsolete positions involving the deleted hill.
+Object.keys(positions).forEach(key => {
+  const [from, to] = key.split('>');
 
-      if (from === 'hill' || to === 'hill') {
-        delete positions[key];
-      }
-    });
+  if (from === 'hill' || to === 'hill') {
+    delete positions[key];
+  }
+});
 
     let selected = null;
     let dragging = false;
@@ -75,15 +64,10 @@
     const canvas = scene.canvas;
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
-
     const ground = new THREE.Plane(
       new THREE.Vector3(0, 1, 0),
       -0.08
     );
-
-    // =====================================================
-    // EDITOR PANEL
-    // =====================================================
 
     const panel = document.createElement('div');
 
@@ -137,18 +121,11 @@
 
     document.body.appendChild(panel);
 
-    // Apply editor visibility switch.
-    panel.style.display = SHOW_ARROW_EDITOR ? '' : 'none';
-
     const toggle = panel.querySelector('#arrowEditToggle');
     const body = panel.querySelector('#arrowEditBody');
     const select = panel.querySelector('#arrowEditSelect');
     const info = panel.querySelector('#arrowEditInfo');
     const output = panel.querySelector('#arrowEditOutput');
-
-    // =====================================================
-    // POSITION HELPERS
-    // =====================================================
 
     function keyFor(holder) {
       return `${root.dataset.scene}>${holder.dataset.destination}`;
@@ -208,10 +185,6 @@
       });
     }
 
-    // =====================================================
-    // EDITOR INFORMATION
-    // =====================================================
-
     function updateInfo(message) {
       if (message) {
         info.textContent = message;
@@ -260,10 +233,6 @@
       updateInfo();
     }
 
-    // =====================================================
-    // APPLY SAVED POSITIONS TO SCENE
-    // =====================================================
-
     function syncScene() {
       dragging = false;
       activePointer = null;
@@ -301,10 +270,6 @@
       );
     });
 
-    // =====================================================
-    // EDITING MODE
-    // =====================================================
-
     function setEditing(enabled) {
       if (enabled && scene.is('vr-mode')) {
         updateInfo('Exit VR before editing arrows.');
@@ -332,7 +297,6 @@
       activePointer = null;
 
       body.hidden = !enabled;
-
       toggle.textContent =
         `Edit arrows: ${enabled ? 'ON' : 'OFF'}`;
 
@@ -342,28 +306,17 @@
     }
 
     toggle.addEventListener('click', () => {
-      if (!SHOW_ARROW_EDITOR) return;
-
       setEditing(!window.tourArrowEditing);
     });
 
-    // =====================================================
-    // VR MODE
-    // =====================================================
-
     scene.addEventListener('enter-vr', () => {
       if (window.tourArrowEditing) setEditing(false);
-
       panel.style.display = 'none';
     });
 
     scene.addEventListener('exit-vr', () => {
-      panel.style.display = SHOW_ARROW_EDITOR ? '' : 'none';
+      panel.style.display = '';
     });
-
-    // =====================================================
-    // POINTER AND RAYCASTING
-    // =====================================================
 
     function setRay(event) {
       const rect = canvas.getBoundingClientRect();
@@ -401,10 +354,6 @@
 
       return null;
     }
-
-    // =====================================================
-    // PLACE OR MOVE ARROWS
-    // =====================================================
 
     function placeSelected() {
       if (!selected) return;
@@ -455,13 +404,111 @@
       output.hidden = true;
     }
 
-    // =====================================================
-    // POINTER EVENTS
-    // =====================================================
-
     canvas.addEventListener('pointerdown', event => {
       if (!window.tourArrowEditing || event.button !== 0) {
         return;
       }
 
-   
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      setRay(event);
+
+      const hit = holderUnderPointer();
+
+      if (hit) {
+        choose(hit);
+      } else {
+        placeSelected();
+      }
+
+      dragging = true;
+      activePointer = event.pointerId;
+      canvas.setPointerCapture(event.pointerId);
+    }, true);
+
+    canvas.addEventListener('pointermove', event => {
+      if (
+        !window.tourArrowEditing ||
+        !dragging ||
+        event.pointerId !== activePointer
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      setRay(event);
+      placeSelected();
+    }, true);
+
+    function stopDrag(event) {
+      if (!dragging || event.pointerId !== activePointer) {
+        return;
+      }
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      dragging = false;
+      activePointer = null;
+
+      if (canvas.hasPointerCapture(event.pointerId)) {
+        canvas.releasePointerCapture(event.pointerId);
+      }
+
+      refreshRaycasters();
+    }
+
+    canvas.addEventListener('pointerup', stopDrag, true);
+    canvas.addEventListener('pointercancel', stopDrag, true);
+
+    canvas.addEventListener('click', event => {
+      if (!window.tourArrowEditing) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, true);
+
+    panel.querySelector('#arrowEditExport')
+      .addEventListener('click', () => {
+        const sorted = {};
+
+        Object.keys(positions).sort().forEach(key => {
+          if (validPosition(positions[key])) {
+            sorted[key] = positions[key];
+          }
+        });
+
+        output.value =
+          'window.TOUR_ARROW_POSITIONS = ' +
+          JSON.stringify(sorted, null, 2) +
+          ';\n';
+
+        output.hidden = false;
+        output.focus();
+        output.select();
+
+        updateInfo(
+          'Copy ALL the text below into arrow-positions.js and commit it in GitHub.'
+        );
+      });
+
+    const observer = new MutationObserver(syncScene);
+
+    observer.observe(root, {
+      childList: true
+    });
+
+    syncScene();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, {
+      once: true
+    });
+  } else {
+    boot();
+  }
+})();
