@@ -97,6 +97,44 @@ const wheel = document.querySelector('#wheel');
 const pivot = document.querySelector('#wheelPivot');
 const result = document.querySelector('#result');
 
+function readableText(text) {
+  return String(text)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+function wrapDescription(text, maxCharacters = 45) {
+  const words = text.trim().split(/\s+/);
+  const lines = [];
+  let line = '';
+
+  words.forEach(word => {
+    const candidate = line ? `${line} ${word}` : word;
+
+    if (line && candidate.length > maxCharacters) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = candidate;
+    }
+  });
+
+  if (line) lines.push(line);
+
+  return lines.join('\n');
+}
+
+function formatActivity(activity) {
+  const title = readableText(activity[0]);
+
+  // Combine the description fragments before wrapping.
+  const description = readableText(
+    activity.slice(1).join(' ')
+  );
+
+  return title + '\n' + wrapDescription(description);
+}
+
 let angle = 0;
 let spinning = false;
 
@@ -303,9 +341,9 @@ wheel.addEventListener('click', async () => {
       spinning = false;
 
       result.setAttribute(
-        'value',
-        activities[pick].join('\n')
-      );
+  'value',
+  formatActivity(activities[pick])
+    );
     }
   }
 
