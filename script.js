@@ -90,7 +90,7 @@ const SEGMENTS = activities.length;
 const POINTER_OFFSET = 90;
 
 // Sound controls.
-const SOUND_ENABLED = true;
+const SOUND_ENABLED = false;
 const SOUND_VOLUME = 0.3; // 0 = silent; 1 = loud.
 
 const wheel = document.querySelector('#wheel');
