@@ -4,55 +4,7 @@
   <meta charset="UTF-8">
   <title>Activity wheel prototype</title>
   <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-  <script>
-  // Add vertical touch dragging to A-Frame's existing controls.
-  (function () {
-    var controls =
-      AFRAME.components['look-controls'].Component.prototype;
 
-    var originalTouchMove = controls.onTouchMove;
-
-    controls.onTouchMove = function (event) {
-      if (
-        !this.data.enabled ||
-        !this.data.touchEnabled ||
-        !this.touchStarted ||
-        event.touches.length !== 1 ||
-        this.el.sceneEl.is('vr-mode')
-      ) {
-        return;
-      }
-
-      var canvas = this.el.sceneEl.canvas;
-
-      var movementY =
-        event.touches[0].pageY - this.touchStart.y;
-
-      var direction = this.data.reverseTouchDrag ? -1 : 1;
-
-      // Preserve the existing horizontal touch movement.
-      originalTouchMove.call(this, event);
-
-      // Add up/down movement.
-      this.pitchObject.rotation.x -=
-        (movementY / canvas.clientHeight) *
-        Math.PI *
-        direction;
-
-      // Stop at straight up/down rather than flipping over.
-      this.pitchObject.rotation.x = Math.max(
-        -Math.PI / 2,
-        Math.min(Math.PI / 2, this.pitchObject.rotation.x)
-      );
-    };
-  })();
-</script>
-
-<style>
-  .a-canvas {
-    touch-action: none;
-  }
-</style>
 </head>
 <body>
   <a-scene>
@@ -107,9 +59,7 @@
 
   </a-entity>
 
-    <a-entity camera
-          look-controls="magicWindowTrackingEnabled: false"
-          position="0 1.6 0">
+    <a-entity camera look-controls position="0 1.6 0">
       <a-cursor raycaster="objects: .clickable"></a-cursor>
     </a-entity>
   </a-scene>
